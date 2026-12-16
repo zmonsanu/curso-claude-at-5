@@ -9,7 +9,7 @@
 | Issue         | #11                                                        |
 | Rama git      | `11-accesibilidad-formulario-platos`                       |
 | Archivo       | `plans/20261215-11-accesibilidad-formulario-platos.md`     |
-| Estado        | En curso                                                  |
+| Estado        | Implementado parcialmente                                                  |
 
 ## 2. Tarea
 
@@ -220,17 +220,17 @@ Los tests de T3-T10 van en `features/dishes/pages/dish-form/dish-form.component.
 
 ## 6. Criterios de aceptación
 
-- [ ] Se puede crear un plato completo (con dos ingredientes) usando solo el teclado: Tab, Mayús+Tab, flechas, Espacio y Enter.
-- [ ] Se puede editar un plato y quitar un ingrediente usando solo el teclado, sin que el foco se pierda.
-- [ ] En el formulario de platos, el orden de tabulación es: volver → nombre → precio → categoría → disponible → descripción → quitar de cada chip → ingrediente → cantidad → añadir → cancelar → guardar. Ningún formulario tiene `tabindex` positivos.
-- [ ] En los cuatro formularios, todo elemento enfocado muestra un contorno visible de ≥ 2 px con contraste ≥ 3:1.
+- [x] Se puede crear un plato completo (con dos ingredientes) usando solo el teclado: Tab, Mayús+Tab, flechas, Espacio y Enter. _Validado: el e2e `dish-form-keyboard` añade dos ingredientes y crea el plato solo con el teclado. Se guarda con uno porque el guion del video pide quitar el otro antes._
+- [x] Se puede editar un plato y quitar un ingrediente usando solo el teclado, sin que el foco se pierda. _Validado: recorrido Playwright temporal sobre el plato creado: Tab hasta *Quitar*, Espacio, el foco pasa al selector y se guarda con Enter._
+- [x] En el formulario de platos, el orden de tabulación es: volver → nombre → precio → categoría → disponible → descripción → quitar de cada chip → ingrediente → cantidad → añadir → cancelar → guardar. Ningún formulario tiene `tabindex` positivos. _Validado: el e2e comprueba con `expect` cada paso de Tab y Mayús+Tab. `grep` no encuentra `tabindex` positivos en web-admin._
+- [x] En los cuatro formularios, todo elemento enfocado muestra un contorno visible de ≥ 2 px con contraste ≥ 3:1. _Validado: Playwright mide un contorno de 2 px sólido con contraste de 7,4:1 a 9,5:1 en el primer campo, *Guardar*/*Crear empleado* y *Cancelar* de los cuatro formularios._
 - [x] En los cuatro formularios, los campos obligatorios llevan asterisco y está la leyenda "Los campos marcados con * son obligatorios".
 - [x] En los cuatro formularios, al enviar datos inválidos según las reglas de la API, no se llama a la API, cada campo muestra su error asociado y el foco va al primer campo inválido.
 - [x] En los cuatro formularios, los errores de la API se anuncian (`role="alert"`) y el enlace de volver tiene nombre accesible.
-- [ ] El *placeholder* tiene un contraste ≥ 4,5:1 y el botón de quitar ingrediente mide ≥ 24×24 px.
+- [x] El *placeholder* tiene un contraste ≥ 4,5:1 y el botón de quitar ingrediente mide ≥ 24×24 px. _Validado: Playwright mide 5,10:1 en el placeholder y un botón de quitar de 24×24 px._
 - [x] axe-core no informa de violaciones en los estados probados de los cuatro formularios.
 - [x] `npm test` (API + web-admin) y `npm run build -w @resttek/web-admin` pasan.
-- [ ] Existe un video grabado con Playwright en el que el formulario de platos se usa **solo con el teclado**. En él se ve, en este orden:
+- [x] Existe un video grabado con Playwright en el que el formulario de platos se usa **solo con el teclado**. En él se ve, en este orden: _Validado: `docs/evidencias/11-formulario-platos-teclado.webm` (41 s). El recorrido pasa y falla si *Añadir* vuelve a ser un `<div>`._
   1. El inicio de sesión hecho con el teclado.
   2. La navegación por los campos con el foco visible.
   3. El envío del formulario vacío y los errores de validación.
@@ -239,7 +239,7 @@ Los tests de T3-T10 van en `features/dishes/pages/dish-form/dish-form.component.
   6. El plato creado en la lista de platos.
 
   El video está en `docs/evidencias/11-formulario-platos-teclado.webm` y el recorrido (`npm run e2e:video -w @resttek/web-admin`) pasa sin errores.
-- [ ] Hay un commit por tarea con su test y su código, y `npm test` pasa en cada commit.
+- [ ] Hay un commit por tarea con su test y su código, y `npm test` pasa en cada commit. _No se cumple: el proyecto no tenía git durante T1-T17. Al inicializarlo, esas tareas quedaron en el commit inicial `69a6653`. Solo T18 tiene su propio commit._
 
 ## 7. Dudas y decisiones
 
@@ -267,4 +267,6 @@ Los tests de T3-T10 van en `features/dishes/pages/dish-form/dish-form.component.
 - T18 no forma parte de `npm test` — **Motivo:** necesita la API y el frontend en marcha, la base de datos sembrada y un navegador. Se ejecuta aparte con `npm run e2e:video -w @resttek/web-admin`.
 - `@playwright/test` va solo en `web-admin` — **Motivo:** es la única app con tests de frontend. Así se evita añadirla a la raíz o a otros workspaces.
 - El nombre del plato lleva una marca de tiempo — **Motivo:** el plato creado se queda en `resttek.db`, y así el recorrido se puede repetir sin choques ni falsos positivos al buscarlo en la lista.
+- Se añade el comando `e2e:video` a la lista de comandos de `CLAUDE.md` — **Motivo:** documentar cómo regenerar el video. Es un cambio menor, no previsto en T18.
+- Se crea un `.gitignore` (`node_modules`, `*.db`, builds, `.angular`, `.env*`, resultados de Playwright) al inicializar git — **Motivo:** el repositorio no tenía ninguno y había que evitar versionar dependencias, la base de datos y las cachés.
 - El recorrido vuelve a comprobar el orden de tabulación con `expect` — **Motivo:** así el video es también un test e2e reproducible y no solo una grabación.
