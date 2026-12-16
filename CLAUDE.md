@@ -18,6 +18,7 @@ npm run dev:admin      # :4200
 npm run dev:empleados  # :4201
 npm run dev:clientes   # :4202
 npm test               # tests de la API y de web-admin
+npm run e2e:video -w @resttek/web-admin  # e2e Playwright: graba el uso por teclado del formulario de platos en docs/evidencias/ (requiere seed)
 ```
 
 Tests de la API (desde `packages/api`):

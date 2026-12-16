@@ -9,7 +9,7 @@
 | Issue         | #11                                                        |
 | Rama git      | `11-accesibilidad-formulario-platos`                       |
 | Archivo       | `plans/20261215-11-accesibilidad-formulario-platos.md`     |
-| Estado        | En curso (T18 pendiente)                                                  |
+| Estado        | En curso                                                  |
 
 ## 2. Tarea
 
@@ -201,7 +201,7 @@ Los tests de T3-T10 van en `features/dishes/pages/dish-form/dish-form.component.
 
 ### Evidencia en vídeo (criterio añadido por el usuario)
 
-- [ ] **T18. Video con Playwright del formulario de platos usado solo con el teclado**
+- [x] **T18. Video con Playwright del formulario de platos usado solo con el teclado**
   - Test (`packages/web-admin/e2e/dish-form-keyboard.e2e.ts`): un recorrido de Playwright que graba un video (`video: 'on'`, 1280×800) y **solo usa `page.keyboard`**: Tab, Mayús+Tab, flechas, Espacio, Enter y escritura. No hay `click()` ni `fill()` sobre los controles del formulario. Además funciona como test e2e: cada paso tiene su `expect`.
     1. Abre `/login` e inicia sesión con `admin@resttek.com` **usando el teclado** (Tab hasta email y contraseña, escritura y Enter). Desde ahí llega al formulario `/restaurants/rest-1/dishes/new`. Si no se puede llegar con Tab por el menú, se navega por URL (`page.goto`, que no es interacción con el formulario).
     2. Recorre los campos con Tab, con una pausa breve en cada uno para que se vea el contorno de foco, y vuelve atrás con Mayús+Tab. Comprueba en cada paso el `document.activeElement` esperado (volver → nombre → precio → categoría → disponible → descripción → ingrediente → cantidad → añadir → cancelar → guardar).
