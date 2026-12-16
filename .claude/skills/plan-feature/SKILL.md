@@ -21,6 +21,19 @@ Entrada del usuario: $ARGUMENTS
 4. **Rellena la plantilla** `assets/template.md` respetando todas sus secciones y su orden: metadatos, tarea, contexto, alcance, lista de tareas, criterios de aceptación y dudas/decisiones. No elimines secciones; si una no aplica, indícalo.
 5. **Guarda** el plan en `plans/<yyyyMMdd>-<num_issue>-<breve_descripcion>.md` (crea la carpeta `plans/` si no existe). No sobrescribas un plan existente sin avisar al usuario.
 6. **Resume** al usuario la ruta del plan, la rama sugerida y las dudas que debe responder.
+7. **Avisa por Slack** al canal `curso-cc5` de que el plan está listo (ver sección siguiente).
+
+## Aviso en Slack
+
+Cuando el plan esté guardado, envía un mensaje breve al canal `curso-cc5`. Ejecuta:
+
+```bash
+node .claude/scripts/slack_notify.js curso-cc5 "<mensaje>"
+```
+
+- El mensaje, en español, debe incluir: que el plan está terminado, el issue y su descripción breve, la ruta del plan, la rama sugerida y el número de dudas pendientes. Ejemplo: `:memo: Plan listo para el issue #42 (paginación de vendehumos): plans/20261215-42-paginacion-vendehumos.md · rama 42-paginacion-vendehumos · 2 dudas pendientes`.
+- El script toma el token de `SLACK_BOT_TOKEN` o, si no está, del fichero `.env` (ver `.env.example`). **No muestres ni copies nunca el token.**
+- Si el aviso falla, no repitas el plan ni bloquees: informa al usuario del error en el resumen.
 
 ## Reglas de contenido
 

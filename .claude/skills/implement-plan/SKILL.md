@@ -71,3 +71,17 @@ Termina con un **resumen breve** para el usuario:
 - Tareas completadas y número de commits (`git log --oneline development..HEAD`).
 - Criterios de aceptación validados y los que hayan quedado pendientes, con el motivo.
 - Dudas del plan que siguen pendientes o decisiones que hayas tomado por tu cuenta.
+- Resultado del aviso en Slack (sección 6).
+
+## 6. Aviso en Slack
+
+Al terminar la implementación (después del commit final), envía un mensaje breve al canal `curso-cc5`. Ejecuta:
+
+```bash
+node .claude/scripts/slack_notify.js curso-cc5 "<mensaje>"
+```
+
+- El mensaje, en español, debe incluir: que la implementación ha terminado, el plan, la rama, el **Estado** final (`Implementado` o `Implementado parcialmente`), las tareas completadas, el número de commits y, si los hay, los criterios pendientes. Ejemplo: `:white_check_mark: Implementación terminada: plans/20261215-42-paginacion-vendehumos.md · rama 42-paginacion-vendehumos · Implementado · 6/6 tareas, 7 commits`.
+- Si te detienes sin terminar porque te has bloqueado o tienes que preguntar algo al usuario, **no** avises de que ha terminado.
+- El script toma el token de `SLACK_BOT_TOKEN` o, si no está, del fichero `.env` (ver `.env.example`). **No muestres ni copies nunca el token.**
+- Si el aviso falla, no deshagas nada: informa al usuario del error en el resumen.
