@@ -1,0 +1,96 @@
+<div class="fade-in">
+  <div class="page-header">
+    <div class="header-back">
+      <a routerLink="/restaurants" class="back-link" aria-label="Volver a la lista de restaurantes">
+        <lucide-icon name="chevron-left" [size]="18" aria-hidden="true"></lucide-icon>
+      </a>
+      <h1>{{ pageTitle }}</h1>
+    </div>
+  </div>
+
+  @if (error()) {
+    <div class="alert-error" role="alert">{{ error() }}</div>
+  }
+
+  <form (ngSubmit)="onSubmit()" class="card form-card" novalidate>
+    <p class="form-legend">Los campos marcados con <span class="required-mark" aria-hidden="true">*</span> son obligatorios</p>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="name">Nombre del restaurante <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="name" type="text" class="form-control" [(ngModel)]="form.name" name="name" required placeholder="La Trattoria"
+          [attr.aria-invalid]="fieldErrors().name ? 'true' : null"
+          [attr.aria-describedby]="fieldErrors().name ? 'name-error' : null" />
+        @if (fieldErrors().name; as message) {
+          <p id="name-error" class="field-error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="email" type="email" class="form-control" [(ngModel)]="form.email" name="email" required placeholder="info@restaurante.com"
+          [attr.aria-invalid]="fieldErrors().email ? 'true' : null"
+          [attr.aria-describedby]="fieldErrors().email ? 'email-error' : null" />
+        @if (fieldErrors().email; as message) {
+          <p id="email-error" class="field-error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="address">Dirección <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="address" type="text" class="form-control" [(ngModel)]="form.address" name="address" required placeholder="Calle Mayor 10, Madrid"
+          [attr.aria-invalid]="fieldErrors().address ? 'true' : null"
+          [attr.aria-describedby]="fieldErrors().address ? 'address-error' : null" />
+        @if (fieldErrors().address; as message) {
+          <p id="address-error" class="field-error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Teléfono <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="phone" type="text" class="form-control" [(ngModel)]="form.phone" name="phone" required placeholder="+34 612 345 678"
+          [attr.aria-invalid]="fieldErrors().phone ? 'true' : null"
+          [attr.aria-describedby]="fieldErrors().phone ? 'phone-error' : null" />
+        @if (fieldErrors().phone; as message) {
+          <p id="phone-error" class="field-error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="ownerFirstName">Nombre del propietario <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="ownerFirstName" type="text" class="form-control" [(ngModel)]="form.ownerFirstName" name="ownerFirstName" required placeholder="Carlos"
+          [attr.aria-invalid]="fieldErrors().ownerFirstName ? 'true' : null"
+          [attr.aria-describedby]="fieldErrors().ownerFirstName ? 'ownerFirstName-error' : null" />
+        @if (fieldErrors().ownerFirstName; as message) {
+          <p id="ownerFirstName-error" class="field-error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="ownerLastName">Apellido del propietario <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="ownerLastName" type="text" class="form-control" [(ngModel)]="form.ownerLastName" name="ownerLastName" required placeholder="García"
+          [attr.aria-invalid]="fieldErrors().ownerLastName ? 'true' : null"
+          [attr.aria-describedby]="fieldErrors().ownerLastName ? 'ownerLastName-error' : null" />
+        @if (fieldErrors().ownerLastName; as message) {
+          <p id="ownerLastName-error" class="field-error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="form-group form-full">
+        <label for="logoUrl">URL del logo (opcional)</label>
+        <input id="logoUrl" type="url" class="form-control" [(ngModel)]="form.logoUrl" name="logoUrl" placeholder="https://ejemplo.com/logo.png" />
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a routerLink="/restaurants" class="btn btn-secondary">Cancelar</a>
+      <button type="submit" class="btn btn-primary" [disabled]="loading()">
+        @if (loading()) {
+          Guardando...
+        } @else {
+          Guardar
+        }
+      </button>
+    </div>
+  </form>
+</div>

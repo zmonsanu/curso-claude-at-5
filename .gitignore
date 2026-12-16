@@ -1,0 +1,25 @@
+# Dependencias
+node_modules/
+
+# Builds y cachés
+dist/
+out-tsc/
+.angular/
+
+# Base de datos local (se regenera con npm run seed)
+*.db
+
+# Entorno y secretos
+.env
+.env.*
+
+# Configuración local de Claude Code
+.claude/settings.local.json
+
+# Resultados intermedios de Playwright (el video final se guarda en docs/evidencias/)
+test-results/
+playwright-report/
+
+# Sistema
+.DS_Store
+Thumbs.db

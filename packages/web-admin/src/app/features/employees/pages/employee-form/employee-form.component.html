@@ -1,0 +1,80 @@
+<div class="fade-in">
+  <div class="page-header">
+    <div class="header-back">
+      <a [routerLink]="listUrl" class="back-link" aria-label="Volver a la lista de empleados">
+        <lucide-icon name="chevron-left" [size]="18" aria-hidden="true"></lucide-icon>
+      </a>
+      <h1>Nuevo empleado</h1>
+    </div>
+  </div>
+
+  @if (error()) {
+    <div class="alert-error" role="alert">{{ error() }}</div>
+  }
+
+  <form (ngSubmit)="onSubmit()" class="card form-card" novalidate>
+    <p class="form-legend">Los campos marcados con <span class="required-mark" aria-hidden="true">*</span> son obligatorios</p>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="firstName">Nombre <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="firstName" type="text" class="form-control" [(ngModel)]="form.firstName" name="firstName" required placeholder="Juan"
+          [attr.aria-invalid]="fieldErrors().firstName ? 'true' : null"
+          [attr.aria-describedby]="fieldErrors().firstName ? 'firstName-error' : null" />
+        @if (fieldErrors().firstName; as message) {
+          <p id="firstName-error" class="field-error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="lastName">Apellido <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="lastName" type="text" class="form-control" [(ngModel)]="form.lastName" name="lastName" required placeholder="Pérez"
+          [attr.aria-invalid]="fieldErrors().lastName ? 'true' : null"
+          [attr.aria-describedby]="fieldErrors().lastName ? 'lastName-error' : null" />
+        @if (fieldErrors().lastName; as message) {
+          <p id="lastName-error" class="field-error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="email" type="email" class="form-control" [(ngModel)]="form.email" name="email" required placeholder="juan@restaurante.com"
+          [attr.aria-invalid]="fieldErrors().email ? 'true' : null"
+          [attr.aria-describedby]="fieldErrors().email ? 'email-error' : null" />
+        @if (fieldErrors().email; as message) {
+          <p id="email-error" class="field-error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña <span class="required-mark" aria-hidden="true">*</span></label>
+        <input id="password" type="password" class="form-control" [(ngModel)]="form.password" name="password" required placeholder="••••••••"
+          [attr.aria-invalid]="fieldErrors().password ? 'true' : null"
+          [attr.aria-describedby]="fieldErrors().password ? 'password-error' : null" />
+        @if (fieldErrors().password; as message) {
+          <p id="password-error" class="field-error">{{ message }}</p>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="role">Rol <span class="required-mark" aria-hidden="true">*</span></label>
+        <select id="role" class="form-control" [(ngModel)]="form.role" name="role" required>
+          @for (role of roles; track role) {
+            <option [value]="role">{{ role }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <a [routerLink]="listUrl" class="btn btn-secondary">Cancelar</a>
+      <button type="submit" class="btn btn-primary" [disabled]="loading()">
+        @if (loading()) {
+          Guardando...
+        } @else {
+          Crear empleado
+        }
+      </button>
+    </div>
+  </form>
+</div>
