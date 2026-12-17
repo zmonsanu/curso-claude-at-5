@@ -23,3 +23,6 @@ playwright-report/
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Worktrees de git creados por la skill implement-plan
+.claude/worktrees/
